@@ -1966,3 +1966,45 @@ body {
     background: var(--gold);
     border-radius: 10px;
 }
+
+/* =========================================
+   BOTÓN FLOTANTE WHATSAPP
+   ========================================= */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366; /* Verde oficial de WhatsApp */
+    color: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--tr), background var(--tr), box-shadow var(--tr);
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px) scale(1.05);
+    background-color: #1EBE57;
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+}
+
+/* Ajuste sutil para pantallas de celular */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .whatsapp-float svg {
+        width: 30px;
+        height: 30px;
+    }
+}
