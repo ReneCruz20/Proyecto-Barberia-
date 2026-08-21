@@ -1911,3 +1911,58 @@ body {
     #view-appointments .atbl td:nth-child(7)::before { content: "Estado"; }
     #view-appointments .atbl td:nth-child(8)::before { content: "Cambiar"; }
 }
+
+/* =========================================
+   CARRUSELES DESLIZABLES (Servicios, Promos, Galería)
+   ========================================= */
+
+/* 1. Convertimos las cuadrículas estáticas en filas horizontales deslizables */
+.svc-grid, 
+.gal-grid,
+#promosGrid {
+    display: flex !important; /* Forzamos Flexbox para ignorar los grids anteriores */
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory; /* Efecto imán al deslizar */
+    padding-bottom: 24px; /* Espacio para que respire la barra de scroll */
+    gap: 18px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* Movimiento nativo y fluido en iOS/Android */
+}
+
+/* 2. Configuramos las tarjetas para que no se aplasten y mantengan su tamaño */
+.svc-card, 
+.gal-card,
+#promosGrid > div {
+    min-width: 290px; /* Ancho de cada tarjeta en el carrusel */
+    max-width: 320px;
+    flex: 0 0 auto;
+    scroll-snap-align: center; /* La tarjeta se centrará en la pantalla al soltar el dedo */
+}
+
+/* Opcional: Quitamos el padding extra de Bootstrap en la tarjeta de promos */
+#promosGrid > div {
+    padding: 0; 
+}
+
+/* 3. Diseñamos una barra de desplazamiento elegante color oro */
+.svc-grid::-webkit-scrollbar, 
+.gal-grid::-webkit-scrollbar, 
+#promosGrid::-webkit-scrollbar {
+    height: 6px;
+}
+
+.svc-grid::-webkit-scrollbar-track, 
+.gal-grid::-webkit-scrollbar-track, 
+#promosGrid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.svc-grid::-webkit-scrollbar-thumb, 
+.gal-grid::-webkit-scrollbar-thumb, 
+#promosGrid::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
