@@ -2008,3 +2008,35 @@ body {
         height: 30px;
     }
 }
+
+/* =========================================
+   FIX CLS (Cumulative Layout Shift)
+   ========================================= */
+
+/* 1. Obligamos a los esqueletos de carga a tener exactamente el mismo ancho que las tarjetas del carrusel */
+.svc-grid .skeleton, 
+.gal-grid .skeleton, 
+#promosGrid .skeleton {
+    min-width: 290px;
+    max-width: 320px;
+    flex: 0 0 auto;
+}
+
+/* 2. Reservamos la altura mínima de los contenedores para que la página no "brinque" al inyectar los datos */
+.svc-grid {
+    min-height: 280px; 
+}
+
+#promosGrid {
+    min-height: 250px; 
+}
+
+.gal-grid {
+    min-height: 400px; 
+}
+
+/* 3. Aseguramos que los esqueletos de la galería respeten el formato de foto (3/4) */
+.gal-grid .skeleton {
+    height: auto;
+    aspect-ratio: 3 / 4;
+}
